@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- ✅ SEO: Core -->
+  <title>Rishitha Srikakulapu | Data Engineer (Snowflake • Python • SQL)</title>
+  <meta name="description" content="Data Engineer with enterprise experience migrating Oracle PL/SQL to Snowflake, building 30+ daily ELT pipelines (Informatica IICS/SSIS), and delivering scalable data models and analytics." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#070A12" />
+
+  <!-- ✅ SEO: Canonical (set to your GitHub Pages URL before publishing) -->
+  <!-- If you publish as a USER site repo: https://rishithasrikakulapu.github.io/ -->
+  <link rel="canonical" href="https://rishithasrikakulapu.github.io/" />
+
+  <!-- ✅ Social Sharing: Open Graph (recommended tags) [1](https://ogp.me/) -->
+  <meta property="og:title" content="Rishitha Srikakulapu | Data Engineer (Snowflake • Python • SQL)" />
+  <meta property="og:description" content="Enterprise Snowflake migration (Oracle PL/SQL → Snowflake), 30+ daily pipelines (IICS), performance optimization, data modeling, and analytics enablement." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rishithasrikakulapu.github.io/" />
+  <!-- Set og:image AFTER you have a real hosted image URL (recommended 1200×630). [1](https://ogp.me/) -->
+  <!-- <meta property="og:image" content="https://rishithasrikakulapu.github.io/og.png" /> -->
+
+  <!-- ✅ Social Sharing: Twitter Card (X) meta tags [2](https://ogmagic.dev/blog/twitter-card-image-guide) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rishitha Srikakulapu | Data Engineer" />
+  <meta name="twitter:description" content="Snowflake migration + ETL/ELT pipelines + Python/SQL automation + data modeling." />
+  <!-- <meta name="twitter:image" content="https://rishithasrikakulapu.github.io/og.png" /> -->
+
+  <!-- ✅ Structured Data: Person schema (JSON-LD) [3](https://jsonld.com/person/)[4](https://schema.org/Person) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Venkata Mani Mohana Rishitha Srikakulapu",
+    "jobTitle":"Data Engineer",
+    "url":"https://rishithasrikakulapu.github.io/",
+    "sameAs":[
+      "https://github.com/rishithasrikakulapu",
+      "https://www.linkedin.com/in/svmmr"
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --panel:#0b1220;
+      --panel2:#0f172a;
+      --border:#1f2937;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#22d3ee;
+      --accent2:#818cf8;
+      --shadow: 0 12px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 12% 12%, rgba(34,211,238,.14), transparent 60%),
+        radial-gradient(900px 520px at 88% 12%, rgba(129,140,248,.12), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+    }
+
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline; text-underline-offset:4px}
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin-inline:auto;
+    }
+
+    /* Header */
+    .header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(7,10,18,.82);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:-.02em; color:var(--text);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(34,211,238,.10);
+    }
+    .brand small{
+      color:var(--muted); font-weight:600; margin-left:8px;
+    }
+
+    .nav-links{
+      display:flex; gap:18px; flex-wrap:wrap;
+      font-size:13px;
+    }
+    .nav-links a{color:rgba(229,231,235,.72); padding:8px 10px; border-radius:12px}
+    .nav-links a:hover{background:rgba(255,255,255,.06); color:var(--text); text-decoration:none}
+
+    .nav-actions{
+      display:flex; gap:10px; align-items:center;
+      font-size:13px;
+    }
+    .pill-link{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:rgba(229,231,235,.90);
+      padding:8px 12px;
+      border-radius:999px;
+      text-decoration:none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .pill-link:hover{transform: translateY(-1px); background:rgba(255,255,255,.08); text-decoration:none}
+
+    /* Sections */
+    .section{padding:56px 0; border-bottom:1px solid rgba(255,255,255,.08); scroll-margin-top: 92px;}
+    .section h2{margin:0 0 10px; letter-spacing:-.02em}
+    .sub{margin:0; color:rgba(229,231,235,.70); max-width:70ch}
+
+    /* Cards */
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero */
+    .hero{padding:58px 0 22px; border-bottom:1px solid rgba(255,255,255,.08);}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap:26px;
+      align-items:start;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.05);
+      color:rgba(229,231,235,.70);
+      font-size:12px;
+    }
+    .kdot{width:8px; height:8px; border-radius:999px; background:var(--accent)}
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(30px, 3.6vw, 52px);
+      letter-spacing:-.03em;
+      line-height:1.05;
+    }
+    .lead{margin:0; color:rgba(229,231,235,.74); max-width:68ch}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+    .tag{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(15,23,42,.70);
+      color:rgba(229,231,235,.88);
+    }
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      color:rgba(229,231,235,.92);
+      font-weight:700;
+      font-size:13px;
+      text-decoration:none;
+      transition: transform .18s ease, background .18s ease, filter .18s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.10); text-decoration:none}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#06101a;
+      border:none;
+    }
+    .meta{
+      margin-top:14px;
+      display:grid;
+      gap:8px;
+      color:rgba(229,231,235,.70);
+      font-size:13px;
+    }
+
+    .hero-card{
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-40px -40px auto auto;
+      width:240px; height:240px;
+      background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.20), transparent 65%);
+      pointer-events:none;
+    }
+    .hero-card h3{margin:0 0 10px}
+    .hero-card ul{margin:0; padding-left:18px; color:rgba(229,231,235,.74)}
+    .hero-card li{margin:8px 0}
+    .cert{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:rgba(229,231,235,.80);
+      font-size:13px;
+    }
+    .cert small{display:block; color:rgba(229,231,235,.55); text-transform:uppercase; letter-spacing:.12em; font-size:11px}
+
+    /* Experience */
+    .job{
+      padding:22px;
+      display:grid;
+      gap:12px;
+    }
+    .job-head{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .job-title{margin:0; font-size:16px}
+    .job-sub{margin:4px 0 0; color:rgba(229,231,235,.65); font-size:13px}
+    .date{color:rgba(229,231,235,.65); font-size:13px}
+    .bullets{
+      margin:0;
+      padding-left:18px;
+      color:rgba(229,231,235,.78);
+    }
+    .bullets li{margin:8px 0}
+
+    /* Grids */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+    .mini{
+      padding:18px;
+    }
+    .mini h4{margin:0 0 6px; font-size:14px}
+    .mini p{margin:0; color:rgba(229,231,235,.72)}
+
+    /* Projects */
+    .projects{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+    .project{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .project:hover{transform: translateY(-2px); background:rgba(255,255,255,.07)}
+    .tech{color:rgba(229,231,235,.65); font-size:13px; margin:0}
+    .project-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+    .icon-btn{
+      width:42px; height:42px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      color:rgba(229,231,235,.92);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .icon-btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.10)}
+
+    /* Snowflake Architecture */
+    .arch-wrap{margin-top:14px}
+    .arch{
+      padding:22px;
+    }
+    .arch-grid{
+      display:grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap:10px;
+      margin-top:14px;
+    }
+    .step{
+      background:rgba(15,23,42,.75);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:14px;
+      min-height:92px;
+      position:relative;
+    }
+    .step b{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:rgba(229,231,235,.70); margin-bottom:6px}
+    .step span{display:block; font-size:13px; color:rgba(229,231,235,.85)}
+    .step:after{
+      content:"→";
+      position:absolute;
+      right:-12px;
+      top:50%;
+      transform: translateY(-50%);
+      color:rgba(229,231,235,.45);
+      font-size:16px;
+    }
+    .step:last-child:after{content:"";}
+    .arch-notes{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+
+    /* Footer */
+    .footer{
+      padding:26px 0;
+      text-align:center;
+      color:rgba(229,231,235,.60);
+      font-size:13px;
+    }
+
+    /* ✅ Subtle animations (safe for reduced motion) */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in{
+      opacity:1;
+      transform:none;
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .btn,.icon-btn,.project,.pill-link{transition:none}
+      .reveal{opacity:1; transform:none; transition:none}
+    }
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .arch-grid{grid-template-columns:1fr}
+      .step:after{content:""; }
+      .arch-notes{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Back to top">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Rishitha Srikakulapu</span>
+        <small>Data Engineer</small>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#architecture">Snowflake Architecture</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="pill-link" href="https://github.com/rishithasrikakulapu" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="pill-link" href="https://www.linkedin.com/in/svmmr" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="kicker"><span class="kdot" aria-hidden="true"></span>Data Engineer • Atlanta, GA</p>
+
+          <h1>Venkata Mani Mohana Rishitha Srikakulapu</h1>
+
+          <p class="lead">
+            Data Engineer with hands-on experience building and migrating enterprise data platforms to cloud-based warehouses.
+            Strong expertise in Python, SQL, ETL/ELT pipelines, and Snowflake, with working experience across GCP environments.
+          </p>
+          <!-- Resume-grounded summary [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+
+          <div class="tags" aria-label="Key skills">
+            <span class="tag">Snowflake</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Informatica IICS</span>
+            <span class="tag">SSIS</span>
+            <span class="tag">Data Modeling</span>
+          </div>
+          <!-- Skills from resume [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+
+          <div class="cta">
+            <a class="btn primary" href="#projects">View Featured Projects</a>
+            <a class="btn" href="mailto:rishithasrikakulapu@gmail.com">Contact</a>
+          </div>
+
+          <div class="meta">
+            <div><b>Email:</b> <a href="mailto:rishithasrikakulapu@gmail.com">rishithasrikakulapu@gmail.com</a></div>
+            <div><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/svmmr" target="_blank" rel="noreferrer">linkedin.com/in/svmmr</a></div>
+            <div><b>GitHub:</b> <a href="https://github.com/rishithasrikakulapu" target="_blank" rel="noreferrer">github.com/rishithasrikakulapu</a></div>
+          </div>
+          <!-- Email/LinkedIn from resume [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) | GitHub profile [9](https://github.com/rishithasrikakulapu/BMI-Index-and-Nutrition-Project/blob/main/README.md) -->
+        </div>
+
+        <aside class="card hero-card reveal">
+          <h3>Core Focus</h3>
+          <ul>
+            <li>Oracle PL/SQL → Snowflake migrations</li>
+            <li>30+ daily pipelines (Informatica IICS)</li>
+            <li>Snowflake tasks, streams, optimization</li>
+            <li>Data profiling, validation, reconciliation</li>
+            <li>SSRS + Power BI analytics enablement</li>
+          </ul>
+          <!-- Experience/skills grounded in resume [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+
+          <div class="cert">
+            <small>Certification</small>
+            <strong>Snowflake SNOWPRO Core (2023)</strong>
+          </div>
+          <!-- Certification [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="reveal">About</h2>
+        <p class="sub reveal">
+          I build reliable cloud data platforms with a focus on performance, data quality, and scalable modeling.
+          My work includes enterprise migrations from Oracle PL/SQL to Snowflake and building production ELT pipelines.
+        </p>
+        <!-- Based on resume summary + experience [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+
+        <div class="card job reveal" style="margin-top:14px;">
+          <div class="job-head">
+            <div>
+              <p class="job-title"><b>Current Focus</b></p>
+              <p class="job-sub">Warehousing, orchestration, quality frameworks, and analytics delivery</p>
+            </div>
+            <div class="date">Snowflake • Python • SQL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="reveal">Experience</h2>
+        <p class="sub reveal">Enterprise-scale delivery, tuned pipelines, and production reliability.</p>
+
+        <div class="card job reveal" style="margin-top:14px;">
+          <div class="job-head">
+            <div>
+              <p class="job-title"><b>Software Developer (Data Engineering) — Tekfinite Inc</b></p>
+              <p class="job-sub">Project: Data Migration to Snowflake at Norwegian Cruise Line Holdings</p>
+            </div>
+            <div class="date">Feb 2023 – Dec 2025</div>
+          </div>
+
+          <ul class="bullets">
+            <li>Led end-to-end migration of enterprise Oracle PL/SQL databases to Snowflake.</li>
+            <li>Designed and orchestrated 30+ daily ETL/ELT pipelines using Informatica IICS.</li>
+            <li>Refactored 100+ PL/SQL stored procedures into optimized Snowflake SQL, tasks, and streams.</li>
+            <li>Reduced processing time by ~30% through SQL tuning and Snowflake warehouse optimization.</li>
+            <li>Ensured 99.8%+ job success rate using profiling, validation rules, and reconciliation frameworks.</li>
+          </ul>
+          <!-- All bullets grounded in resume [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ NEW: SNOWFLAKE ARCHITECTURE -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <h2 class="reveal">Snowflake Migration Architecture (Representative)</h2>
+        <p class="sub reveal">
+          A high-level view of a Snowflake migration + ELT platform consistent with the tools and patterns I’ve used (Oracle PL/SQL, Informatica IICS, SSIS, Snowflake tasks/streams, validation, and reporting). 
+        </p>
+        <!-- Grounding for tools/patterns [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+
+        <div class="card arch reveal arch-wrap">
+          <div class="arch">
+            <div class="arch-grid" aria-label="Architecture flow">
+              <div class="step"><b>Sources</b><span>Oracle PL/SQL, RDBMS tables</span></div>
+              <div class="step"><b>Ingestion</b><span>IICS pipelines + SSIS increments</span></div>
+              <div class="step"><b>Landing</b><span>Raw / staging tables</span></div>
+              <div class="step"><b>Transform</b><span>Snowflake SQL + tasks/streams</span></div>
+              <div class="step"><b>Model</b><span>Star / Snowflake schemas</span></div>
+              <div class="step"><b>Consume</b><span>SSRS / Power BI reporting</span></div>
+            </div>
+
+            <div class="arch-notes">
+              <div class="card mini" style="box-shadow:none;">
+                <h4>Reliability & Data Quality</h4>
+                <p>
+                  Profiling, validation rules, reconciliation frameworks, plus monitoring/alerting for orchestration.
+                  Target outcome: consistent high success rate for daily jobs.
+                </p>
+                <!-- Grounded in resume: profiling/validation/reconciliation + orchestration/monitoring [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+              </div>
+
+              <div class="card mini" style="box-shadow:none;">
+                <h4>Performance</h4>
+                <p>
+                  SQL tuning, partitioning strategies, and Snowflake warehouse sizing/optimization to reduce runtime.
+                </p>
+                <!-- Grounded in resume: performance tuning + optimization [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="reveal">Skills</h2>
+        <p class="sub reveal">A Data Engineering toolkit aligned to modern warehouses, pipelines, and analytics.</p>
+
+        <div class="grid reveal">
+          <div class="card mini"><h4>Programming</h4><p>Python, SQL, Shell Scripting, Java</p></div>
+          <div class="card mini"><h4>Cloud & Warehousing</h4><p>Snowflake, GCP, AWS, SnowSQL</p></div>
+          <div class="card mini"><h4>ETL / ELT</h4><p>Informatica IICS, SSIS</p></div>
+          <div class="card mini"><h4>Databases</h4><p>Oracle PL/SQL, Snowflake, PostgreSQL, MySQL, SQL Server</p></div>
+          <div class="card mini"><h4>Reporting</h4><p>SSRS, Power BI</p></div>
+          <div class="card mini"><h4>Core Concepts</h4><p>Data Modeling, Migration, Tuning, Automation, Data Quality</p></div>
+        </div>
+        <!-- Skills grounded in resume [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="reveal">Featured Projects</h2>
+        <p class="sub reveal">Public projects + case-study style presentation.</p>
+
+        <div class="projects reveal">
+          <article class="card project">
+            <h3 style="margin:0;">BMI Index & Nutrition Project</h3>
+            <p style="margin:0;color:rgba(229,231,235,.76);">
+              Front-end web application focused on BMI calculation and nutrition interaction.
+            </p>
+            <p class="tech">TypeScript • HTML • JavaScript • CSS</p>
+            <!-- Repo languages shown in GitHub listing [10](https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-github-pages/) -->
+
+            <div class="project-actions">
+              <a class="btn primary" href="https://github.com/rishithasrikakulapu/BMI-Index-and-Nutrition-Project" target="_blank" rel="noreferrer">
+                View Repo
+              </a>
+              <a class="icon-btn" href="https://github.com/rishithasrikakulapu/BMI-Index-and-Nutrition-Project" target="_blank" rel="noreferrer" aria-label="Open on GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12 .5C5.73.5.75 5.64.75 12c0 5.1 3.29 9.43 7.86 10.96.58.11.79-.26.79-.57v-2.2c-3.2.71-3.87-1.39-3.87-1.39-.53-1.37-1.29-1.73-1.29-1.73-1.05-.73.08-.72.08-.72 1.16.08 1.77 1.22 1.77 1.22 1.03 1.8 2.7 1.28 3.36.98.1-.76.4-1.28.72-1.58-2.55-.3-5.23-1.3-5.23-5.78 0-1.28.45-2.33 1.2-3.15-.12-.3-.52-1.52.12-3.17 0 0 .98-.32 3.2 1.2a10.7 10.7 0 0 1 2.92-.4c.99 0 1.99.14 2.92.4 2.22-1.52 3.2-1.2 3.2-1.2.64 1.65.24 2.87.12 3.17.75.82 1.2 1.87 1.2 3.15 0 4.5-2.69 5.48-5.25 5.77.41.36.78 1.09.78 2.2v3.25c0 .31.21.68.8.57A11.28 11.28 0 0 0 23.25 12C23.25 5.64 18.27.5 12 .5Z"/>
+                </svg>
+              </a>
+
+              <a class="btn" href="https://github.com/rishithasrikakulapu" target="_blank" rel="noreferrer">More on GitHub</a>
+            </div>
+            <!-- Repo + profile links [10](https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-github-pages/)[9](https://github.com/rishithasrikakulapu/BMI-Index-and-Nutrition-Project/blob/main/README.md) -->
+          </article>
+
+          <article class="card project">
+            <h3 style="margin:0;">Snowflake Migration (Case Study)</h3>
+            <p style="margin:0;color:rgba(229,231,235,.76);">
+              Enterprise Oracle → Snowflake migration with daily ELT pipelines, tuning, data quality, and reporting enablement.
+            </p>
+            <p class="tech">Snowflake • SQL • Informatica IICS • SSIS • Python • Data Modeling</p>
+            <div class="project-actions">
+              <a class="btn" href="#architecture">View Architecture</a>
+              <a class="btn" href="mailto:rishithasrikakulapu@gmail.com">Ask for Details</a>
+            </div>
+            <!-- Case study grounded in resume experience [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f) -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="reveal">Contact</h2>
+        <p class="sub reveal">Open to Data Engineering opportunities and collaborations.</p>
+
+        <div class="card job reveal" style="margin-top:14px;">
+          <div class="meta" style="margin-top:0;">
+            <div><b>Email:</b> <a href="mailto:rishithasrikakulapu@gmail.com">rishithasrikakulapu@gmail.com</a></div>
+            <div><b>GitHub:</b> <a href="https://github.com/rishithasrikakulapu" target="_blank" rel="noreferrer">github.com/rishithasrikakulapu</a></div>
+            <div><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/svmmr" target="_blank" rel="noreferrer">linkedin.com/in/svmmr</a></div>
+          </div>
+          <!-- Contact from resume + GitHub profile [5](https://medium.com/@aryanakhtar1989/deploy-host-your-static-website-on-vercel-in-minutes-using-github-ci-cd-automation-e3cb5123229f)[9](https://github.com/rishithasrikakulapu/BMI-Index-and-Nutrition-Project/blob/main/README.md) -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Rishitha Srikakulapu • Data Engineer
+    </footer>
+  </main>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ✅ Subtle scroll reveal animation (IntersectionObserver)
+    const els = document.querySelectorAll(".reveal");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    } else {
+      els.forEach(el => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>
